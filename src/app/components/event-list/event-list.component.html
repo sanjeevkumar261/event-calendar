@@ -1,0 +1,12 @@
+<div class="event-list-container" *ngIf="events?.length; else noEvents">
+  <ul>
+    <li *ngFor="let event of events">
+      <span class="event-text">{{ event }}</span>
+      <button class="remove-event-btn" (click)="onRemoveEvent(event)" aria-label="Remove event">×</button>
+    </li>
+  </ul>
+</div>
+
+<ng-template #noEvents>
+  <p class="empty-info">No events for this day yet.</p>
+</ng-template>

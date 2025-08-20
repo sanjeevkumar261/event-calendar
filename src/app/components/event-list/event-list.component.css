@@ -1,0 +1,42 @@
+.event-list-container ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-list-container li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.event-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.remove-event-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  background: #ffe9e9;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.remove-event-btn:hover {
+  background: #ffd7d7;
+}
+
+.empty-info {
+  padding: 8px 0;
+  color: #777;
+}

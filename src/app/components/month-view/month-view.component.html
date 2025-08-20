@@ -1,0 +1,42 @@
+<!-- Weekday headers -->
+<div class="weekday-row">
+  <div class="weekday" *ngFor="let wd of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']">{{ wd }}</div>
+</div>
+
+<!-- Days grid -->
+<div class="month-view-container">
+  <div
+    class="day"
+    *ngFor="let day of days"
+    [class.has-events]="hasEvents(day)"
+    (click)="selectDate(day)"
+    tabindex="0"
+    (keyup.enter)="selectDate(day)"
+    [attr.aria-label]="'Day'+ ( day | date:'fullDate' )"
+  >
+    <div class="day-top">
+      <h3 class="day-label">{{ day | date : 'EEE, dd' }}</h3>
+
+      <button
+        class="add-event-btn"
+        title="Add event"
+        (click)="addEvent(day, $event)"
+        aria-label="Add event"
+      >+</button>
+    </div>
+
+    <div class="event-dot" *ngIf="hasEvents(day)" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Events panel -->
+<div class="events-container" *ngIf="selectedDate as sel">
+  <h3 class="events-title">
+    Events for {{ sel | date : 'EEEE, MMMM dd, yyyy' }}
+  </h3>
+
+  <app-event-list
+    [events]="events[toDateString(sel)] || []"
+    (removeEvent)="removeEvent(sel, $event)"
+  ></app-event-list>
+</div>

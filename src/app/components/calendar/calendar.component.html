@@ -1,0 +1,9 @@
+<div class="calendar-container">
+  <div class="header">
+    <button class="nav-btn" (click)="changeMonth(-1)">‹</button>
+    <h2>{{ currentDate | date : 'MMMM yyyy' }}</h2>
+    <button class="nav-btn" (click)="changeMonth(1)">›</button>
+  </div>
+
+  <app-month-view [date]="currentDate"></app-month-view>
+</div>
